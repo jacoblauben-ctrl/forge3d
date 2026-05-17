@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const NAV_LINKS = ["Home","Services","Shop","Custom Quotes","Portfolio","About","Contact"];
 
@@ -517,7 +517,7 @@ function CartIcon({ count }) {
 export default function App() {
   const [activeNav, setActiveNav] = useState("Home");
   const [scrolled, setScrolled] = useState(false);
-  const [cartCount, setCartCount] = useState(0);
+  const [cartCount] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [quoteForm, setQuoteForm] = useState({ name:"",email:"",title:"",desc:"",budget:"",deadline:"",material:"",qty:"",notes:"" });
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
@@ -691,7 +691,7 @@ export default function App() {
               className="nav-link"
               onClick={() => scrollTo(l)}
               style={{
-                background: "none", border: "none", color: activeNav === l ? "#00d4ff" : "rgba(255,255,255,0.6)",
+                border: "none", color: activeNav === l ? "#00d4ff" : "rgba(255,255,255,0.6)",
                 fontFamily: "'Rajdhani',sans-serif", fontWeight: 600, fontSize: 15,
                 letterSpacing: 1, cursor: "pointer", padding: "0.4rem 0.85rem",
                 borderRadius: 8, textTransform: "uppercase",
